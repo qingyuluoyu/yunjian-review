@@ -1,61 +1,18 @@
 <!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="云舰任务编排的浏览器评审版，可编辑和导出任务草稿。">
-  <title>云舰 · 任务编排评审版</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-</head>
-<body>
-  <header class="topbar"><div class="wrap bar-content">
-    <a class="brand" href="./" aria-label="云舰首页"><span class="mark" aria-hidden="true">云</span><strong>云舰</strong></a>
-    <span class="edition">浏览器评审版</span>
-  </div></header>
-  <main class="wrap">
-    <section class="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title">任务编排工作台</h1>
-      <p>选择岗位、填写要求，生成可交接、可重新导入评审页的任务草稿。</p>
-    </section>
-    <div class="layout">
-      <section class="panel" aria-labelledby="edit-title">
-        <div class="panel-header">
-          <h2 id="edit-title">编辑任务</h2>
-          <label class="button secondary import">导入草稿<input id="import" type="file" accept=".json,application/json"></label>
-        </div>
-        <div class="templates" aria-label="任务模板" id="templates"></div>
-        <form id="editor">
-          <label class="field">任务名称<input name="title" maxlength="100" required autocomplete="off" placeholder="例如：整理本周项目交付进展"></label>
-          <div class="fields">
-            <label class="field">员工岗位<select name="role" required>
-              <option value="">选择岗位</option><option>协作助理</option><option>运营助理</option><option>项目助理</option>
-            </select></label>
-            <label class="field">交付格式<select name="output" required>
-              <option>Markdown 文档</option><option>待办清单</option><option>结构化表格</option>
-            </select></label>
-          </div>
-          <label class="field">任务要求<textarea name="instructions" rows="8" maxlength="12000" required placeholder="描述要整理的材料、需要交付的内容和验收条件。"></textarea></label>
-          <p class="notice" id="notice" role="status">草稿只在当前页面编辑。可导出 JSON，下次再导入。</p>
-          <div class="actions">
-            <button type="submit" class="button primary">导出草稿</button>
-            <button type="button" id="copy" class="button secondary">复制任务单</button>
-          </div>
-        </form>
-      </section>
-      <section class="panel preview" aria-labelledby="preview-title">
-        <div class="panel-header"><h2 id="preview-title">任务单预览</h2></div>
-        <dl class="details">
-          <div><dt>任务名称</dt><dd id="preview-name">待填写</dd></div>
-          <div><dt>员工岗位</dt><dd id="preview-role">待选择</dd></div>
-          <div><dt>交付格式</dt><dd id="preview-output">Markdown 文档</dd></div>
-        </dl>
-        <h3>任务要求</h3>
-        <pre id="preview-instructions" class="instructions">在左侧输入要求，或选用一个模板。</pre>
-        <p class="boundary">当前为草稿评审。执行、审批与同步需要部署平台服务。</p>
-      </section>
-    </div>
-  </main>
-  <footer class="wrap foot">基于 <a href="https://github.com/momotech/LinkWork">LinkWork</a> · Apache 2.0</footer>
-</body>
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="connect-src 'self'; form-action 'self'; object-src 'none'">
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/yunjian-review/linkwork-icon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>灵工 · AI 员工工作台</title>
+    <script type="module" crossorigin src="/yunjian-review/assets/index-D2xpoawb.js"></script>
+    <link rel="modulepreload" crossorigin href="/yunjian-review/assets/vue-vendor-CE2LCKiT.js">
+    <link rel="modulepreload" crossorigin href="/yunjian-review/assets/ui-core-Bj7X0qp-.js">
+    <link rel="modulepreload" crossorigin href="/yunjian-review/assets/icons-BVXScz8V.js">
+    <link rel="stylesheet" crossorigin href="/yunjian-review/assets/index-Cgbcl-vV.css">
+  </head>
+  <body>
+    <div id="app"></div>
+  </body>
 </html>
