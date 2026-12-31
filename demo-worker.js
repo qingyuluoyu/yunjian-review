@@ -1,5 +1,5 @@
 /* 评审数据只在当前站点和浏览器内使用。 */
-importScripts('./demo-api.js', './demo-extras.js')
+importScripts('./demo-api.js', './demo-extras.js', './demo-approval-flow.js')
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()))
 self.addEventListener('activate', event => event.waitUntil(self.clients.claim()))
@@ -28,8 +28,11 @@ self.addEventListener('fetch', event => {
         body = await event.request.formData()
       }
     }
-    const result = await demoExtras(url, method, body, state) ?? demoApi(url, method, body, state)
-    if (upgraded || result.persist) await cache.put(snapshot, Response.json(state))
+    const now = Date.now()
+    const expired = settleExpiredDemoApprovals(state, now)
+    const path = url.pathname.slice('/api/v1/'.length)
+    const result = demoApprovalFlow(path, method, body, state, now) ?? await demoExtras(url, method, body, state) ?? demoApi(url, method, body, state)
+    if (upgraded || expired || result.persist) await cache.put(snapshot, Response.json(state))
     return result.response
   }).catch(error => {
     console.error('浏览器演示数据处理失败', error.name)

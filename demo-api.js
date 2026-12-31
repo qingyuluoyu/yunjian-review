@@ -143,7 +143,7 @@ function demoApi(url, method, body, state) {
   }
 
   if (route === 'approvals/stats') {
-    const totals = { pending: 0, approved: 0, rejected: 0, total: state.approvals.length }
+    const totals = { pending: 0, approved: 0, rejected: 0, expired: 0, total: state.approvals.length }
     for (const row of state.approvals) totals[row.status]++
     return ok(totals)
   }
